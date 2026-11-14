@@ -38,3 +38,17 @@ truncateText("😀😀😀", 2);       // "😀…"
 ```
 
 A negative, fractional, `NaN`, or infinite limit throws a `RangeError`.
+
+### clamp
+`clamp(value: number, min: number, max: number): number` returns the value
+unchanged within inclusive bounds, otherwise the nearest bound. Equal bounds
+return that bound. Negative and fractional numbers and infinities are allowed.
+Any `NaN` argument throws a `TypeError`; otherwise `min > max` throws a `RangeError`.
+
+```ts
+import { clamp } from "./src/clamp";
+
+clamp(12, 0, 10) === 10; // true
+clamp(-5, 0, 10);        // 0
+clamp(0.5, 0, 1);        // 0.5
+```
