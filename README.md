@@ -52,3 +52,24 @@ clamp(12, 0, 10) === 10; // true
 clamp(-5, 0, 10);        // 0
 clamp(0.5, 0, 1);        // 0.5
 ```
+
+### chunkArray
+`chunkArray<T>(items: readonly T[], size: number): T[][]` splits items in order
+into chunks of at most `size` elements. The last chunk may be shorter; empty
+input returns `[]`. A size larger than the input returns one chunk.
+
+```ts
+import { chunkArray } from "./src/chunk-array";
+
+chunkArray([1, 2, 3, 4, 5], 2); // [[1, 2], [3, 4], [5]]
+chunkArray([1, 2], 5);          // [[1, 2]]
+chunkArray([], 2);              // []
+
+const items: readonly string[] = ["a", "b", "c"];
+chunkArray(items, 2);           // [["a", "b"], ["c"]]
+```
+
+The input is not mutated. Each chunk is a new array, but its elements retain
+their original references. `size` must be a positive safe integer; zero,
+negative, fractional, `NaN`, infinite, or unsafe integer sizes throw a
+`RangeError`, including for empty input.
