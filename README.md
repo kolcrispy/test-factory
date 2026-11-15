@@ -89,3 +89,15 @@ const items = [{ amount: 4 }, { amount: -1.5 }] as const;
 sumBy(items, (item) => item.amount); // 2.5
 sumBy([], () => 1);                // 0
 ```
+
+### partition
+`partition<T>(items: readonly T[], predicate: (item: T) => boolean): [T[], T[]]`
+returns matching items first, nonmatching items second. Both arrays are new;
+item order and references are preserved without mutating the input or objects.
+The predicate runs once per item in input order, never for empty input.
+
+```ts
+import { partition } from "./src/partition";
+
+partition([1, 2, 3, 4], (item) => item % 2 === 0); // [[2, 4], [1, 3]]
+```
