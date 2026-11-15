@@ -73,3 +73,19 @@ The input is not mutated. Each chunk is a new array, but its elements retain
 their original references. `size` must be a positive safe integer; zero,
 negative, fractional, `NaN`, infinite, or unsafe integer sizes throw a
 `RangeError`, including for empty input.
+
+### sumBy
+`sumBy<T>(items: readonly T[], valueOf: (item: T) => number): number` sums
+selected values in input order, starting from zero. Empty input returns zero
+without calling the selector. Input arrays and item objects are not mutated.
+The selector runs exactly once per item; its errors propagate unchanged.
+Negative and fractional values, `NaN`, and infinities follow normal JavaScript
+numeric addition.
+
+```ts
+import { sumBy } from "./src/sum-by";
+
+const items = [{ amount: 4 }, { amount: -1.5 }] as const;
+sumBy(items, (item) => item.amount); // 2.5
+sumBy([], () => 1);                // 0
+```
