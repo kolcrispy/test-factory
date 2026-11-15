@@ -101,3 +101,17 @@ import { partition } from "./src/partition";
 
 partition([1, 2, 3, 4], (item) => item % 2 === 0); // [[2, 4], [1, 3]]
 ```
+
+### countBy
+`countBy<T, K extends PropertyKey>(items: readonly T[], keyOf: (item: T) => K): Map<K, number>`
+counts selected keys in first-seen order. String, number and symbol keys are
+supported, including `__proto__`. The selector runs once per item in input order,
+never for empty input. Arrays and item references are preserved without mutation.
+
+```ts
+import { countBy } from "./src/count-by";
+
+const items = [{ kind: "apple" }, { kind: "pear" }, { kind: "apple" }] as const;
+[...countBy(items, (item) => item.kind)]; // [["apple", 2], ["pear", 1]]
+countBy([], () => "unused");            // Map(0) {}
+```
