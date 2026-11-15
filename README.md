@@ -9,9 +9,10 @@ Repository for testing Crispy Factory
 bun install
 ```
 
-## Test
+## Verification
 ```sh
-bun test
+bun run test
+bun run typecheck
 ```
 
 ## Usage
@@ -43,7 +44,7 @@ A negative, fractional, `NaN`, or infinite limit throws a `RangeError`.
 `clamp(value: number, min: number, max: number): number` returns the value
 unchanged within inclusive bounds, otherwise the nearest bound. Equal bounds
 return that bound. Negative and fractional numbers and infinities are allowed.
-Any `NaN` argument throws a `TypeError`; otherwise `min > max` throws a `RangeError`.
+Any `NaN` argument or `min > max` throws a `RangeError`.
 
 ```ts
 import { clamp } from "./src/clamp";
