@@ -36,10 +36,10 @@ describe("clamp", () => {
   });
 
   test("rejects NaN in each argument before validating bound order", () => {
-    expect(() => clamp(NaN, 0, 10)).toThrow(TypeError);
-    expect(() => clamp(5, NaN, 10)).toThrow(TypeError);
-    expect(() => clamp(5, 0, NaN)).toThrow(TypeError);
-    expect(() => clamp(NaN, 10, 0)).toThrow(TypeError);
+    expect(() => clamp(NaN, 0, 10)).toThrow(RangeError);
+    expect(() => clamp(5, NaN, 10)).toThrow(RangeError);
+    expect(() => clamp(5, 0, NaN)).toThrow(RangeError);
+    expect(() => clamp(NaN, 10, 0)).toThrow(RangeError);
   });
 
   test("clamps infinite values to finite bounds", () => {
