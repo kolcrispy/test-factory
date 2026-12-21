@@ -116,3 +116,23 @@ const items = [{ kind: "apple" }, { kind: "pear" }, { kind: "apple" }] as const;
 [...countBy(items, (item) => item.kind)]; // [["apple", 2], ["pear", 1]]
 countBy([], () => "unused");            // Map(0) {}
 ```
+
+### groupBy
+`groupBy<T, K extends PropertyKey>(items: readonly T[], keyOf: (item: T) => K): Map<K, T[]>`
+groups items in first-seen key order while preserving item order within each
+group. String, number, and symbol keys are supported, including `__proto__`.
+The selector runs once per item in input order, never for empty input. Input
+arrays and item references are preserved without mutation.
+
+```ts
+import { groupBy } from "./src/group-by";
+
+const items = [
+  { kind: "apple", id: 1 },
+  { kind: "pear", id: 2 },
+  { kind: "apple", id: 3 },
+] as const;
+[...groupBy(items, (item) => item.kind)];
+// [["apple", [{ kind: "apple", id: 1 }, { kind: "apple", id: 3 }]], ["pear", [{ kind: "pear", id: 2 }]]]
+groupBy([], () => "unused"); // Map(0) {}
+```
