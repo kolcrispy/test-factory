@@ -116,3 +116,23 @@ const items = [{ kind: "apple" }, { kind: "pear" }, { kind: "apple" }] as const;
 [...countBy(items, (item) => item.kind)]; // [["apple", 2], ["pear", 1]]
 countBy([], () => "unused");            // Map(0) {}
 ```
+
+### uniqueBy
+`uniqueBy<T, K>(items: readonly T[], keyOf: (item: T) => K): T[]` keeps the
+first item for each key in input order, preserving original item references.
+Keys use `Map`/`Set` (`SameValueZero`) semantics, supporting primitive and object
+keys. Empty input returns a new empty array without calling `keyOf`. The selector
+runs once per item in input order, and inputs are not mutated.
+
+```ts
+import { uniqueBy } from "./src/unique-by";
+
+const items = [
+  { id: 1, name: "first" },
+  { id: 2, name: "second" },
+  { id: 1, name: "duplicate" },
+];
+uniqueBy(items, (item) => item.id);
+// [{ id: 1, name: "first" }, { id: 2, name: "second" }]
+uniqueBy([], () => "unused"); // []
+```
