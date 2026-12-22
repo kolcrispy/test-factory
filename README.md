@@ -120,8 +120,8 @@ countBy([], () => "unused");            // Map(0) {}
 ### zipArrays
 `zipArrays<A, B>(first: readonly A[], second: readonly B[]): Array<[A, B]>` pairs
 elements from `first` and `second` in order up to `Math.min(first.length, second.length)`.
-Empty input on either side returns `[]`. Input arrays are not mutated, and
-element references are preserved.
+Passing an empty array for either argument returns an empty array. Input arrays
+are not mutated, and element references are preserved.
 
 ```ts
 import { zipArrays } from "./src/zip-arrays";
