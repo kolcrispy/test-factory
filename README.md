@@ -133,8 +133,8 @@ zipArrays([], ["a"]);             // []
 ### compact
 `compact<T>(items: readonly (T | null | undefined)[]): T[]` returns a new array
 with `null` and `undefined` removed. Order and element references are preserved
-without mutating the input, and falsy values such as `0`, `false`, `""`, and
-`NaN` are retained.
+without mutating the input. Falsy values such as `0`, `false`, `""`, and `NaN`
+are kept.
 
 ```ts
 import { compact } from "./src/compact";
