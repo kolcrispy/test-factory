@@ -116,3 +116,16 @@ const items = [{ kind: "apple" }, { kind: "pear" }, { kind: "apple" }] as const;
 [...countBy(items, (item) => item.kind)]; // [["apple", 2], ["pear", 1]]
 countBy([], () => "unused");            // Map(0) {}
 ```
+
+### zipArrays
+`zipArrays<A, B>(first: readonly A[], second: readonly B[]): Array<[A, B]>` pairs
+elements from `first` and `second` in order up to `Math.min(first.length, second.length)`.
+Empty input on either side returns `[]`. Input arrays are not mutated, and
+element references are preserved.
+
+```ts
+import { zipArrays } from "./src/zip-arrays";
+
+zipArrays([1, 2, 3], ["a", "b"]); // [[1, "a"], [2, "b"]]
+zipArrays([], ["a"]);             // []
+```
