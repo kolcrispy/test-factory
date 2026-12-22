@@ -129,3 +129,16 @@ import { zipArrays } from "./src/zip-arrays";
 zipArrays([1, 2, 3], ["a", "b"]); // [[1, "a"], [2, "b"]]
 zipArrays([], ["a"]);             // []
 ```
+
+### compact
+`compact<T>(items: readonly (T | null | undefined)[]): T[]` returns a new array
+with `null` and `undefined` removed. Order and element references are preserved
+without mutating the input, and falsy values such as `0`, `false`, `""`, and
+`NaN` are retained.
+
+```ts
+import { compact } from "./src/compact";
+
+compact([1, null, 2, undefined, 0]); // [1, 2, 0]
+compact([false, "", NaN]);          // [false, "", NaN]
+```
