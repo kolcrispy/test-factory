@@ -143,6 +143,21 @@ compact([1, null, 2, undefined, 0]); // [1, 2, 0]
 compact([false, "", NaN]);          // [false, "", NaN]
 ```
 
+### compactMap
+`compactMap<T, U>(items: readonly T[], mapFn: (item: T) => U | null | undefined): U[]`
+maps each item and returns a new array without `null` or `undefined` mapped
+results. Input order and mapped references are preserved, and the input is not
+mutated. The mapper runs exactly once per item in input order, never for empty
+input. Falsy mapped values such as `0`, `false`, `""`, and `NaN` are kept.
+
+```ts
+import { compactMap } from "./src/compact-map";
+
+compactMap([1, 2, 3, 4], (item) => (item % 2 === 0 ? item * 10 : null)); // [20, 40]
+compactMap([1], () => false); // [false]
+compactMap([], () => "unused"); // []
+```
+
 ### takeWhile
 `takeWhile<T>(items: readonly T[], predicate: (item: T) => boolean): T[]`
 returns a new array of leading items for which `predicate` returns true, stopping
