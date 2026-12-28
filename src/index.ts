@@ -9,4 +9,5 @@ export { slugify } from "./slugify";
 export { sumBy } from "./sum-by";
 export { takeWhile } from "./take-while";
 export { truncateText } from "./truncate-text";
+export { uniqueValues } from "./unique-values";
 export { zipArrays } from "./zip-arrays";
