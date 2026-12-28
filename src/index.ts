@@ -3,6 +3,7 @@ export { clamp } from "./clamp";
 export { compact } from "./compact";
 export { compactMap } from "./compact-map";
 export { countBy } from "./count-by";
+export { dropWhile } from "./drop-while";
 export { partition } from "./partition";
 export { slugify } from "./slugify";
 export { sumBy } from "./sum-by";
