@@ -41,6 +41,23 @@ describe("takeWhile", () => {
     expect(calls).toEqual([1, 2, 3]);
   });
 
+  test("short-circuits after the first false result", () => {
+    const laterCalls: number[] = [];
+
+    const result = takeWhile([1, 2, 3, 4, 5], (item) => {
+      if (item === 3) {
+        return false;
+      }
+      if (item > 3) {
+        laterCalls.push(item);
+      }
+      return true;
+    });
+
+    expect(result).toEqual([1, 2]);
+    expect(laterCalls).toEqual([]);
+  });
+
   test("preserves element references without mutating frozen input", () => {
     const first = { id: 1 };
     const second = { id: 2 };

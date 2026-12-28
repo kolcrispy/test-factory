@@ -146,9 +146,10 @@ compact([false, "", NaN]);          // [false, "", NaN]
 ### takeWhile
 `takeWhile<T>(items: readonly T[], predicate: (item: T) => boolean): T[]`
 returns a new array of leading items for which `predicate` returns true, stopping
-at the first item that fails. Order and element references are preserved without
-mutating the input. The predicate runs once per visited item in input order and
-is never called again after the first false result.
+at the first item that fails. Evaluation short-circuits at the first false
+result, so later items are never tested. Order and element references are
+preserved without mutating the input. The predicate runs once per visited item
+in input order and is never called again after the first false result.
 
 ```ts
 import { takeWhile } from "./src/take-while";
