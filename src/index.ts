@@ -4,6 +4,7 @@ export { compact } from "./compact";
 export { compactMap } from "./compact-map";
 export { countBy } from "./count-by";
 export { dropWhile } from "./drop-while";
+export { flattenOnce } from "./flatten-once";
 export { partition } from "./partition";
 export { slugify } from "./slugify";
 export { sumBy } from "./sum-by";
