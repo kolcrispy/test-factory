@@ -142,3 +142,18 @@ import { compact } from "./src/compact";
 compact([1, null, 2, undefined, 0]); // [1, 2, 0]
 compact([false, "", NaN]);          // [false, "", NaN]
 ```
+
+### takeWhile
+`takeWhile<T>(items: readonly T[], predicate: (item: T) => boolean): T[]`
+returns a new array of leading items for which `predicate` returns true, stopping
+at the first item that fails. Order and element references are preserved without
+mutating the input. The predicate runs once per visited item in input order and
+is never called again after the first false result.
+
+```ts
+import { takeWhile } from "./src/take-while";
+
+takeWhile([1, 2, 3, 4], (item) => item < 3); // [1, 2]
+takeWhile([1, 2, 3], () => true);            // [1, 2, 3]
+takeWhile([], () => true);                   // []
+```
