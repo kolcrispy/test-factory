@@ -173,3 +173,5 @@ takeWhile([1, 2, 3, 4], (item) => item < 3); // [1, 2]
 takeWhile([1, 2, 3], () => true);            // [1, 2, 3]
 takeWhile([], () => true);                   // []
 ```
+
+<!-- ci-sync-smoke -->
