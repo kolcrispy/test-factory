@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun run typecheck
+      - run: bun run test
+
+  barrel-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - name: Verify src/index.ts re-exports all utilities
+        run: |
+          bun -e '
+            import { readdirSync, readFileSync } from "node:fs";
+            const index = readFileSync("src/index.ts", "utf8");
+            const files = readdirSync("src")
+              .filter((name) => name.endsWith(".ts") && name !== "index.ts")
+              .sort();
+            const missing = files.filter((file) => {
+              const base = file.slice(0, -3);
+              return !index.includes(`./${base}"`) && !index.includes(`./${base}\x27`);
+            });
+            if (missing.length > 0) {
+              for (const file of missing) {
+                console.error(`ERROR: src/${file} is not re-exported in src/index.ts. Re-export it from src/index.ts.`);
+              }
+              process.exit(1);
+            }
+            console.log(`All ${files.length} src utilities are re-exported in src/index.ts.`);
+          '
